@@ -9,25 +9,25 @@
 
 ## Direzione visiva proposta
 
-Il sito deve sembrare una squadra che sa lavorare con vetro, stampa e superfici: concreto, materico e preciso, con ritmo editoriale. Le fotografie di progetto guidano la pagina; tipografia e accenti richiamano segnaletica, materiali e lavorazioni. Il logo esistente viene mantenuto.
+Il sito deve sembrare una squadra che sa lavorare con vetro, stampa e superfici: concreto e preciso, con ritmo editoriale. La palette e le famiglie tipografiche rilevate sul sito originale sono la base. Il dettaglio proprietario è il reticolo delle lastre di vetro sovrapposto alle fotografie, mentre il viola e la menta organizzano le aree chiave senza creare una palette concorrente.
 
 ### Palette
 
+L’estrazione del sito attuale rileva un tema chiaro con verde menta `#39B295`, viola `#652483`, fondo freddo `#F2F4F5` e testo `#333333`. La proposta mantiene questi colori ufficiali e li usa con più contrasto e meno colori concorrenti.
+
 | Ruolo | Colore | Uso |
 | --- | --- | --- |
-| Inchiostro | `#17231F` | Testi, footer, bande scure |
-| Verde officina | `#253B33` | Hero e superfici istituzionali |
-| Carta | `#F1EEE6` | Fondo principale |
-| Bianco caldo | `#FFFDF8` | Sezioni di lettura |
-| Giallo materiale | `#E4B943` | Azioni, dettagli e segnalazione |
-| Viola Kreion | `#7162A2` | Accento per azienda e richiami secondari |
-
-I colori sono una proposta applicativa ispirata ai richiami cromatici del marchio e alle immagini già presenti sul sito. Verificare i valori esatti con i file sorgente del brand.
+| Grafite | `#333333` | Testi, navigazione e footer |
+| Ardesia scura | `#283432` | Hero e superfici profonde |
+| Nebbia | `#F2F4F5` | Fondo principale |
+| Bianco | `#FFFFFF` | Sezioni di lettura |
+| Menta Kreion | `#39B295` | CTA e segni attivi |
+| Viola Kreion | `#652483` | Accento secondario e richiami |
 
 ### Tipografia
 
-- **Barlow Condensed** per titoli e navigazione di forte gerarchia: richiama la comunicazione stampata e la segnaletica, con un carattere più riconoscibile dei font geometrici standard.
-- **DM Sans** per paragrafi, navigazione minuta, FAQ e contatti: leggibilità pulita sui diversi dispositivi.
+- **Raleway** per i titoli, riprendendo la famiglia heading rilevata nel sito originale. Gerarchia forte, titoli in frase e proporzioni aperte.
+- **Poppins** per paragrafi e interfaccia, riprendendo il font body rilevato sul sito originale.
 - Titoli prevalentemente allineati a sinistra; testo descrittivo a colonna corta.
 
 ### Layout
@@ -54,6 +54,10 @@ I colori sono una proposta applicativa ispirata ai richiami cromatici del marchi
 - **Riqualificazione interni**: interventi mirati, ambienti commerciali e professionali, comfort e branding interno.
 - **Azienda**: esperienza, approccio, competenze e percorso dalla progettazione alla posa.
 - **Contatti**: indirizzo, telefono, email, WhatsApp e collegamento a Google Maps.
+
+## Navigazione
+
+Il menu mobile apre una superficie a tutta altezza in viola Kreion, con voci grandi, numerazione leggera, stato corrente e collegamento WhatsApp alla base. La griglia richiama lastre e supporti stampati; la navigazione resta leggibile e non si comporta come un pannello predefinito.
 
 ## CTA
 
