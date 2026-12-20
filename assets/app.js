@@ -31,7 +31,13 @@
     meters.heat.style.width=(92-58*p)+'%';meters.glare.style.width=(95-70*p)+'%';meters.priv.style.width=(12+70*p)+'%';meters.light.style.width=(98-24*p)+'%';}
   setX(100);
   function fromEvent(e){var r=stage.getBoundingClientRect();return (e.clientX-r.left)/r.width*100}
-  handle.addEventListener('pointerdown',function(e){dragging=true;cancelAnimationFrame(auto);handle.setPointerCapture(e.pointerId);stage.classList.add('dragging')});
+  handle.addEventListener('pointerdown',function(e){dragging=true;cancelAnimationFrame(auto);handle.setPointerCapture(e.pointerId);stage.classList.add('dragging','touched')});
+  // touch: horizontal swipe anywhere on the image moves the line, vertical swipe scrolls
+  var sx=0,sy=0,swiping=null;
+  stage.addEventListener('touchstart',function(e){if(handle.contains(e.target))return;var t=e.touches[0];sx=t.clientX;sy=t.clientY;swiping=null},{passive:true});
+  stage.addEventListener('touchmove',function(e){if(handle.contains(e.target))return;var t=e.touches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+    if(swiping===null&&(Math.abs(dx)>8||Math.abs(dy)>8))swiping=Math.abs(dx)>Math.abs(dy);
+    if(swiping){cancelAnimationFrame(auto);stage.classList.add('touched');setX(fromEvent(t));e.preventDefault()}},{passive:false});
   handle.addEventListener('pointermove',function(e){if(dragging)setX(fromEvent(e))});
   ['pointerup','pointercancel'].forEach(function(t){handle.addEventListener(t,function(){dragging=false;stage.classList.remove('dragging')})});
   handle.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){setX(x-4);e.preventDefault()}if(e.key==='ArrowRight'){setX(x+4);e.preventDefault()}});
@@ -39,6 +45,17 @@
   stage.addEventListener('click',function(e){if(e.target===handle||handle.contains(e.target))return;if(matchMedia('(pointer:fine)').matches)tween(fromEvent(e),700)});
   function tween(to,ms){cancelAnimationFrame(auto);var from=x,t0=performance.now();(function step(t){var k=Math.min(1,(t-t0)/ms);k=1-Math.pow(1-k,3);setX(from+(to-from)*k);if(k<1)auto=requestAnimationFrame(step)})(t0)}
   setTimeout(function(){if(!dragging)tween(innerWidth<860?50:56,reduce?1:1700)},skip?500:introMs+200);
+  // gentle hint until the user interacts
+  setTimeout(function hint(){if(stage.classList.contains('touched')||dragging||reduce)return;var b=x;tween(b-9,500);setTimeout(function(){if(!stage.classList.contains('touched'))tween(b,600)},520);setTimeout(hint,4200)},(skip?500:introMs+200)+2600);
+
+  /* mobile action bar */
+  var mbar=$('.mbar'), hero=$('#hero'), ctaSec=$('#contatti');
+  function onBar(){if(!mbar)return;var past=scrollY>hero.offsetHeight*.8;var r=ctaSec.getBoundingClientRect();var atCta=r.top<innerHeight&&r.bottom>0;mbar.classList.toggle('show',past&&!atCta)}
+  addEventListener('scroll',onBar,{passive:true});
+
+  /* services dots (mobile carousel) */
+  var trk=$('.sv-track'), dots=$$('.sv-dots i');
+  if(trk)trk.addEventListener('scroll',function(){var cards=trk.children;var w=cards[0].offsetWidth+12;var i=Math.round(trk.scrollLeft/w);dots.forEach(function(dd,j){dd.classList.toggle('on',j===i)})},{passive:true});
 
   /* manifesto words */
   var mf=$('#mf');
