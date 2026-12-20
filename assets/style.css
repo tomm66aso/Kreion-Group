@@ -309,7 +309,8 @@ h1,h2,h3{font-family:var(--fd);font-weight:700;letter-spacing:-.02em;line-height
 .wa{position:fixed;right:24px;bottom:24px;z-index:41;display:flex;align-items:center;width:60px;height:60px;border-radius:40px;background:#25d366;color:#fff;box-shadow:0 10px 30px rgba(37,211,102,.35),0 4px 12px rgba(0,0,0,.2);overflow:hidden;white-space:nowrap;transition:width .45s var(--ease),transform .4s var(--ease),opacity .4s;transform:scale(0);opacity:0}
 .wa.show{transform:none;opacity:1}
 .wa svg{flex:0 0 30px;width:30px;height:30px;margin:15px;fill:#fff}
-.wa span{font:600 14px var(--fb);padding-right:22px;margin-left:-4px}
+.wa span{font:600 14px var(--fb);padding-right:22px;opacity:0;transition:opacity .3s}
+.wa:hover span{opacity:1}
 .wa:hover{width:158px}
 .wa::before{content:"";position:absolute;left:0;top:0;width:60px;height:60px;border-radius:50%;box-shadow:0 0 0 0 rgba(37,211,102,.6);animation:wapulse 2.6s 1s infinite}
 @keyframes wapulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}70%,100%{box-shadow:0 0 0 18px rgba(37,211,102,0)}}
