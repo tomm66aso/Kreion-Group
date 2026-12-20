@@ -109,7 +109,7 @@ h1,h2,h3{font-family:var(--fd);font-weight:700;letter-spacing:-.02em;line-height
 .m b i{display:block;height:100%;width:50%;background:var(--paper);transition:width .25s linear}
 .m:nth-child(3) b i,.m:nth-child(1) b i{background:var(--teal)}
 .meters small{display:block;font:400 10px/1.4 var(--fm);color:rgba(242,240,234,.45);letter-spacing:.05em}
-.hero-coords{position:absolute;z-index:5;right:var(--pad);top:96px;font:400 10px/1.6 var(--fm);letter-spacing:.18em;color:rgba(242,240,234,.55);text-align:right;display:none}
+.hero-coords{position:absolute;z-index:5;right:var(--pad);top:140px;font:400 10px/1.6 var(--fm);letter-spacing:.18em;color:rgba(242,240,234,.55);text-align:right;display:none}
 
 /* manifesto */
 .manifesto{padding:clamp(90px,16vh,180px) var(--pad) clamp(70px,12vh,140px);max-width:1400px;margin:0 auto}
