@@ -2,6 +2,6 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
 export default defineConfig({
-  base: '/Kreion-Group/',
+  base: process.env.GITHUB_ACTIONS ? '/Kreion-Group/' : '/',
   plugins: [react()],
 });
