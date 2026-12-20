@@ -432,7 +432,7 @@ h1,h2,h3{font-family:var(--fd);font-weight:700;letter-spacing:-.02em;line-height
   .etch-hero{display:none}
   .ftr-bot{margin-top:40px}
   /* sticky action bar */
-  .mbar{display:grid;grid-template-columns:1fr 1fr;right:84px;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:40;background:rgba(13,20,18,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(242,240,234,.12);border-radius:14px;padding:5px;gap:5px;transform:translateY(140%);transition:transform .5s var(--ease)}
+  .mbar{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:10px;right:80px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:40;background:rgba(13,20,18,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(242,240,234,.12);border-radius:14px;padding:5px;gap:5px;transform:translateY(140%);transition:transform .5s var(--ease)}
   .mbar.show{transform:none}
   .menu-open .mbar{transform:translateY(140%)}
   .mbar a{display:grid;place-items:center;padding:13px 4px;border-radius:10px;color:var(--paper);font:600 13px var(--fb)}
