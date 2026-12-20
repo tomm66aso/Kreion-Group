@@ -76,7 +76,7 @@
     // fog slowly returns
     function tick(t){if(visible&&t-last>120){last=t;paintFog(.018);if(Math.random()<.3)dots()}requestAnimationFrame(tick)}
     new IntersectionObserver(function(es){visible=es[0].isIntersecting}).observe(wrap);
-    size();addEventListener('resize',function(){clearTimeout(size.t);size.t=setTimeout(size,200)});requestAnimationFrame(tick);
+    var lw=innerWidth;size();addEventListener('resize',function(){if(innerWidth===lw)return;lw=innerWidth;clearTimeout(size.t);size.t=setTimeout(size,200)});requestAnimationFrame(tick);
   })();
 
   /* mobile action bar */
