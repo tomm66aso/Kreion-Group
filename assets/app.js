@@ -48,6 +48,37 @@
   // gentle hint until the user interacts
   setTimeout(function hint(){if(stage.classList.contains('touched')||dragging||reduce)return;var b=x;tween(b-9,500);setTimeout(function(){if(!stage.classList.contains('touched'))tween(b,600)},520);setTimeout(hint,4200)},(skip?500:introMs+200)+2600);
 
+  /* K marks: draw header mark after intro, others when visible */
+  var hk=$('.brand .kmark');setTimeout(function(){hk&&hk.classList.add('on')},skip?200:introMs-200);
+  var kio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');kio.unobserve(e.target)}})},{threshold:.4});
+  $$('.cta-k .kmark,.ftr-brand .kmark').forEach(function(k){kio.observe(k)});
+
+  /* whatsapp bubble */
+  var wa=$('.wa');setTimeout(function(){wa&&wa.classList.add('show')},skip?900:introMs+900);
+
+  /* fog footer */
+  (function(){
+    var wrap=$('.fog-wrap'),cv=$('.fog');if(!wrap||!cv)return;
+    var ctx=cv.getContext('2d'),W=0,H=0,dpr=Math.min(2,devicePixelRatio||1),drops=[],last=0,visible=false;
+    function paintFog(a){ctx.globalCompositeOperation='source-over';var g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(226,232,230,'+a+')');g.addColorStop(1,'rgba(206,216,213,'+a+')');ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
+    function size(){var r=wrap.getBoundingClientRect();W=Math.round(r.width*dpr);H=Math.round(r.height*dpr);cv.width=W;cv.height=H;paintFog(.9);
+      drops=[];for(var i=0;i<Math.round(W*H/9000);i++)drops.push([Math.random()*W,Math.random()*H,(Math.random()*2.2+.6)*dpr]);dots()}
+    function dots(){ctx.globalCompositeOperation='source-over';drops.forEach(function(d){ctx.beginPath();ctx.arc(d[0],d[1],d[2],0,6.283);ctx.fillStyle='rgba(255,255,255,.55)';ctx.fill()})}
+    function wipe(x,y,px,py){ctx.globalCompositeOperation='destination-out';var r=46*dpr;var steps=Math.max(1,Math.ceil(Math.hypot(x-px,y-py)/(r/3)));
+      for(var i=0;i<=steps;i++){var ix=px+(x-px)*i/steps,iy=py+(y-py)*i/steps;var g=ctx.createRadialGradient(ix,iy,0,ix,iy,r);g.addColorStop(0,'rgba(0,0,0,.9)');g.addColorStop(.6,'rgba(0,0,0,.45)');g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(ix,iy,r,0,6.283);ctx.fill()}
+      wrap.classList.add('wiped')}
+    var p=null;
+    function pos(e){var r=cv.getBoundingClientRect();return [(e.clientX-r.left)*dpr,(e.clientY-r.top)*dpr]}
+    cv.addEventListener('pointermove',function(e){var q=pos(e);if(p)wipe(q[0],q[1],p[0],p[1]);p=q});
+    cv.addEventListener('pointerleave',function(){p=null});
+    cv.addEventListener('touchmove',function(e){var t=e.touches[0],q=pos(t);if(p)wipe(q[0],q[1],p[0],p[1]);p=q},{passive:true});
+    cv.addEventListener('touchend',function(){p=null});
+    // fog slowly returns
+    function tick(t){if(visible&&t-last>120){last=t;paintFog(.018);if(Math.random()<.3)dots()}requestAnimationFrame(tick)}
+    new IntersectionObserver(function(es){visible=es[0].isIntersecting}).observe(wrap);
+    size();addEventListener('resize',function(){clearTimeout(size.t);size.t=setTimeout(size,200)});requestAnimationFrame(tick);
+  })();
+
   /* mobile action bar */
   var mbar=$('.mbar'), hero=$('#hero'), ctaSec=$('#contatti');
   function onBar(){if(!mbar)return;var past=scrollY>hero.offsetHeight*.8;var r=ctaSec.getBoundingClientRect();var atCta=r.top<innerHeight&&r.bottom>0;mbar.classList.toggle('show',past&&!atCta)}
