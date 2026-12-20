@@ -22,9 +22,17 @@
   function setMenu(o){d.body.classList.toggle('menu-open',o);burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'Chiudi il menu':'Apri il menu');menu.setAttribute('aria-hidden',!o);d.body.style.overflow=o?'hidden':''}
   burger.addEventListener('click',function(){setMenu(!d.body.classList.contains('menu-open'))});
   $$('.menu a').forEach(function(a){a.addEventListener('click',function(){setMenu(false)})});
+  addEventListener('keydown',function(e){if(e.key==='Escape'&&d.body.classList.contains('menu-open'))setMenu(false)});
+  var mbg=$('.menu-bg'), mlinks=$$('.menu-nav a');
+  function showBg(a){if(!mbg||!a)return;mbg.style.backgroundImage="url('"+a.dataset.img+"')";mlinks.forEach(function(l){l.classList.toggle('hov',l===a)});menu.classList.add('peek')}
+  mlinks.forEach(function(a){a.addEventListener('mouseenter',function(){showBg(a)});a.addEventListener('focus',function(){showBg(a)})});
+  $('.menu-nav')&&$('.menu-nav').addEventListener('mouseleave',function(){menu.classList.remove('peek');mlinks.forEach(function(l){l.classList.remove('hov')})});
+  var cur=$('.menu-nav a.current');if(cur&&mbg)mbg.style.backgroundImage="url('"+cur.dataset.img+"')";
 
   /* hero film slider */
-  var stage=$('.hero-stage'), handle=$('.handle'), meters={heat:$('[data-m=heat]'),glare:$('[data-m=glare]'),priv:$('[data-m=priv]'),light:$('[data-m=light]')};
+  var stage=$('.hero-stage');
+  if(stage){(function(){
+  var handle=$('.handle'), meters={heat:$('[data-m=heat]'),glare:$('[data-m=glare]'),priv:$('[data-m=priv]'),light:$('[data-m=light]')};
   var x=100, dragging=false, auto=null;
   function setX(v){x=Math.max(0,Math.min(100,v));stage.style.setProperty('--x',x);handle.setAttribute('aria-valuenow',Math.round(100-x));
     var p=(100-x)/100;
@@ -48,14 +56,16 @@
   // gentle hint until the user interacts
   setTimeout(function hint(){if(stage.classList.contains('touched')||dragging||reduce)return;var b=x;tween(b-9,500);setTimeout(function(){if(!stage.classList.contains('touched'))tween(b,600)},520);setTimeout(hint,4200)},(skip?500:introMs+200)+2600);
 
+  })();}
+
   /* K marks: draw header mark after intro, others when visible */
 
   /* whatsapp bubble */
   var wa=$('.wa');setTimeout(function(){wa&&wa.classList.add('show')},skip?900:introMs+900);
 
   /* mobile action bar */
-  var mbar=$('.mbar'), hero=$('#hero'), ctaSec=$('#contatti');
-  function onBar(){if(!mbar)return;var past=scrollY>hero.offsetHeight*.8;var r=ctaSec.getBoundingClientRect();var atCta=r.top<innerHeight&&r.bottom>0;mbar.classList.toggle('show',past&&!atCta)}
+  var mbar=$('.mbar'), hero=$('main>section'), ctaSec=$('.cta');
+  function onBar(){if(!mbar||!hero)return;var past=scrollY>hero.offsetHeight*.6;var atCta=false;if(ctaSec){var r=ctaSec.getBoundingClientRect();atCta=r.top<innerHeight&&r.bottom>0}mbar.classList.toggle('show',past&&!atCta)}
   addEventListener('scroll',onBar,{passive:true});
 
   /* services dots (mobile carousel) */
@@ -88,6 +98,7 @@
   mtPath&&(mtPath.setAttribute('pathLength','1'),mtPath.style.strokeDasharray='1');
 
   /* lab */
+  if($('.pane')){(function(){
   var data={
     sole:{t:'Antisolare e selettiva',x:'Riduce calore e abbagliamento mantenendo la luce naturale. Le selettive lasciano passare la luce e respingono gran parte del calore.',f:'Uffici, vetrine e abitazioni esposte a sud e ovest',p:'60–110 €/m²',q:'pellicole antisolari'},
     termo:{t:'Isolamento termico',x:'Le pellicole basso emissive limitano lo scambio di calore attraverso il vetro: più fresco d’estate, meno dispersione d’inverno, senza cambiare gli infissi.',f:'Edifici dove sostituire i serramenti costerebbe troppo',p:'Su preventivo',q:'pellicole per isolamento termico'},
@@ -109,4 +120,5 @@
   tgb.forEach(function(b){b.addEventListener('click',function(){clearTimeout(setK.t);setWith(b.dataset.with)})});
   var lio=new IntersectionObserver(function(es){if(es[0].isIntersecting){lio.disconnect();setTimeout(function(){setWith('1')},900)}},{threshold:.5});
   lio.observe(pane);
+  })();}
 })();

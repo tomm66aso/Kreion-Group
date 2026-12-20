@@ -1,0 +1,55 @@
+<!-- LAB PELLICOLE -->
+<section class="lab" id="pellicole" aria-label="Pellicole per vetri">
+  <div class="lab-head">
+    <p class="label">Pellicole per vetri a Roma</p>
+    <h2 class="lns"><span>Quale pellicola</span><span>serve al tuo <em>vetro?</em></span></h2>
+    <p class="lab-intro reveal">Ogni pellicola risolve un problema diverso. Scegli il tuo, guarda la differenza sul vetro e scopri la fascia di prezzo indicativa.</p>
+  </div>
+
+  <div class="lab-grid">
+    <div class="lab-list" role="tablist" aria-label="Tipi di pellicola">
+      <button role="tab" class="on" data-k="sole"><small>01</small>Antisolare</button>
+      <button role="tab" data-k="termo"><small>02</small>Isolamento termico</button>
+      <button role="tab" data-k="sicurezza"><small>03</small>Sicurezza</button>
+      <button role="tab" data-k="privacy"><small>04</small>Privacy</button>
+      <button role="tab" data-k="graffiti"><small>05</small>Antigraffiti</button>
+    </div>
+
+    <div class="pane-wrap">
+      <div class="pane" data-k="sole" data-with="0">
+        <div class="pane-view"></div>
+        <div class="fx fx-sun"></div>
+        <div class="fx fx-tint"></div>
+        <div class="fx fx-frost"></div>
+        <svg class="fx fx-heat" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <path class="ray r1" d="M-10 30 L110 30"/><path class="ray r2" d="M-10 50 L110 50"/><path class="ray r3" d="M-10 70 L110 70"/>
+        </svg>
+        <svg class="fx fx-crack" viewBox="0 0 100 100" aria-hidden="true">
+          <path d="M58 44 L40 8 M58 44 L92 18 M58 44 L96 60 M58 44 L70 96 M58 44 L22 88 M58 44 L4 50 M58 44 L30 30 M48 24 L62 26 M72 34 L80 52 M66 70 L46 74 M30 62 L38 48"/>
+        </svg>
+        <div class="fx fx-shards" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <svg class="fx fx-scribble" viewBox="0 0 100 100" aria-hidden="true">
+          <path d="M14 62 C24 30 34 80 44 46 S64 20 70 58 S84 70 88 36 M20 78 C40 70 60 86 82 74"/>
+        </svg>
+        <span class="pane-cross" aria-hidden="true"></span>
+        <span class="etch" aria-hidden="true">KREION · ROMA · K-05<br><small>PROVA PELLICOLA</small></span>
+      </div>
+      <div class="pane-toggle" role="group" aria-label="Confronto">
+        <button class="on" data-with="0">Senza pellicola</button>
+        <button data-with="1">Con pellicola</button>
+        <i></i>
+      </div>
+    </div>
+
+    <div class="lab-info" aria-live="polite">
+      <h3 id="lab-title">Antisolare e selettiva</h3>
+      <p id="lab-text">Riduce calore e abbagliamento mantenendo la luce naturale. Indicata per uffici, vetrine e facciate esposte al sole.</p>
+      <dl>
+        <div><dt>Ideale per</dt><dd id="lab-for">Uffici, negozi, abitazioni esposte a sud e ovest</dd></div>
+        <div><dt>Prezzo indicativo</dt><dd id="lab-price">60–110 €/m²</dd></div>
+      </dl>
+      <p class="lab-note">Fasce indicative di mercato, fornitura e posa incluse. Non sono un listino: il prezzo reale dipende da vetro, superfici e accessibilità.</p>
+      <a class="btn" id="lab-cta" href="https://wa.me/393939340749?text=Ciao%20Kreion%20Group%2C%20vorrei%20un%20preventivo%20per%20pellicole%20antisolari." target="_blank" rel="noopener">Chiedi un preventivo</a>
+    </div>
+  </div>
+</section>
