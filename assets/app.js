@@ -10,7 +10,7 @@
   /* line reveal wrappers */
   $$('.lns>span').forEach(function(s){var i=d.createElement('span');while(s.firstChild)i.appendChild(s.firstChild);s.appendChild(i)});
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.2,rootMargin:'0px 0px -8% 0px'});
-  setTimeout(function(){$$('.lns,.reveal').forEach(function(el){io.observe(el)})},skip?60:introMs-300);
+  setTimeout(function(){$$('.lns,.reveal').forEach(function(el){if(el.closest('.hero'))el.classList.add('in');else io.observe(el)})},skip?60:introMs-300);
 
   /* header */
   var hdr=$('#hdr'), lastY=0;
