@@ -126,9 +126,9 @@ h1,h2,h3{font-family:var(--fd);font-weight:700;letter-spacing:-.02em;line-height
 /* services */
 .services{position:relative;background:var(--ink);color:var(--paper);height:calc(100vh*4)}
 .sv-sticky{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;padding:110px 0 50px}
-.sv-head{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;padding:0 var(--pad);margin-bottom:40px}
-.sv-head .label{color:var(--teal);position:absolute}
-.sv-head h2{font-size:clamp(46px,6.5vw,104px);font-stretch:72%;padding-top:30px}
+.sv-head{display:grid;grid-template-columns:1fr auto;align-items:end;gap:18px 30px;padding:0 var(--pad);margin-bottom:36px}
+.sv-head .label{color:var(--teal);grid-column:1/-1}
+.sv-head h2{font-size:clamp(46px,6.5vw,104px);font-stretch:72%}
 .sv-progress{width:min(280px,30vw);height:1px;background:rgba(242,240,234,.18);margin-bottom:16px}
 .sv-progress i{display:block;height:100%;width:0;background:var(--teal)}
 .sv-track{display:flex;gap:28px;padding:0 var(--pad);flex:1;min-height:0;will-change:transform}
@@ -291,9 +291,7 @@ h1,h2,h3{font-family:var(--fd);font-weight:700;letter-spacing:-.02em;line-height
   .stats>div+div{padding-left:0;border-left:0;border-top:1px solid var(--line);margin-top:28px}
   .services{height:auto}
   .sv-sticky{position:relative;height:auto;padding:90px 0}
-  .sv-head{flex-direction:column;align-items:flex-start}
-  .sv-head .label{position:static}
-  .sv-head h2{padding-top:18px}
+  .sv-head{grid-template-columns:1fr}
   .sv-progress{display:none}
   .sv-track{flex-direction:column;transform:none !important}
   .sv-card{flex:none;grid-template-columns:1fr}
